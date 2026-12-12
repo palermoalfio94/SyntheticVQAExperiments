@@ -1,0 +1,156 @@
+# SyntheticVQAExperiments
+
+Experiments on synthetic Visual Question Answering (VQA), from a small single-image pilot to a larger baseline, additional model analyses and an extension to temporal image pairs.
+
+The dataset-generation pipeline lives in [SyntheticImageVQAGenerator](https://github.com/palermoalfio94/SyntheticImageVQAGenerator). This repository collects the experimental notebooks and their already-saved results.
+
+**Notebook preservation:** all seven notebooks are byte-for-byte copies of the original saved files. Only filenames and locations were changed. Code cells, text, outputs and execution metadata were not modified, and no notebook was rerun to prepare this repository. [The manifest](notebooks/manifest.json) records original paths and SHA-256 hashes. The notebooks and saved figures retain their original language; this documentation is in English.
+
+## Experimental progression
+
+| Stage | Purpose | Notebook |
+|---|---|---|
+| 1. Pilot: full annotations | Establish the initial behavior on 200 images and the original question distribution | [Pilot with full annotations](notebooks/01_pilot/pilot_full_annotations.ipynb) |
+| 1. Pilot: capped questions | Explore a maximum of five questions per image on the same small image collection | [Pilot with max-five selection](notebooks/01_pilot/pilot_max5_questions.ipynb) |
+| 2. Single-image experiment | Train and evaluate the generative baseline on approximately 10k images | [Main baseline](notebooks/02_single_image_10k/baseline_10k.ipynb) |
+| 3. Additional analysis | Compare an external model using a different answer protocol | [Jev comparison](notebooks/03_analysis/jev_comparison.ipynb) |
+| 3. Additional analysis | Inspect attention in the trained baseline | [Trained-model attention](notebooks/03_analysis/attention_trained.ipynb) |
+| 3. Additional analysis | Compare attention before and after training | [Before/after attention](notebooks/03_analysis/attention_before_after.ipynb) |
+| 4. Temporal extension | Extend the architecture to ordered before/after image pairs and their feature difference | [Temporal delta model](notebooks/04_temporal_pairs/temporal_delta.ipynb) |
+
+The analysis notebooks complement the main single-image experiment. They are not additional independently trained baseline models.
+
+## Repository structure
+
+```text
+SyntheticVQAExperiments/
+├── notebooks/
+│   ├── 01_pilot/
+│   │   ├── pilot_full_annotations.ipynb
+│   │   └── pilot_max5_questions.ipynb
+│   ├── 02_single_image_10k/
+│   │   └── baseline_10k.ipynb
+│   ├── 03_analysis/
+│   │   ├── jev_comparison.ipynb
+│   │   ├── attention_trained.ipynb
+│   │   └── attention_before_after.ipynb
+│   ├── 04_temporal_pairs/
+│   │   └── temporal_delta.ipynb
+│   └── manifest.json
+├── results/
+│   ├── README.md
+│   ├── summary.csv
+│   ├── figure_sources.json
+│   └── figures/
+├── requirements.txt
+├── .gitattributes
+├── .gitignore
+└── README.md
+```
+
+Datasets, checkpoints, feature caches, duplicate PDFs and temporary experiment outputs are not stored in this repository.
+
+## Model
+
+The single-image baseline uses two pretrained, frozen encoders:
+
+- **Vision Transformer:** `google/vit-base-patch16-224-in21k`, with 224 × 224 image input and spatial patch tokens.
+- **Text encoder:** `distilbert-base-uncased`, for the question tokens.
+
+A trainable cross-attention module connects question and image representations. A Transformer decoder generates the answer as a token sequence. Training updates the multimodal components and decoder while leaving the encoders frozen.
+
+The temporal model uses the same visual encoder for both images. It combines three streams: before-image features, after-image features and the signed feature difference **after − before**. Learned temporal markers distinguish these streams before cross-attention and answer generation.
+
+## Data and evaluation protocol
+
+The figures below are taken from the saved notebook outputs.
+
+| Experiment | Images or pairs | Questions used | Test questions |
+|---|---:|---:|---:|
+| Pilot, full annotations | 200 images | 19,255 | 2,247 |
+| Pilot, max-five selection | 200 images | 993 | 100 |
+| Main single-image experiment | 9,998 images | 49,668 | 4,967 |
+| Temporal experiment | 4,766 pairs | 5,946 | 590 |
+
+The main single-image notebook starts from **1,016,781 annotations** and selects at most five questions per image. It uses an image-level split: 7,998 training images, 999 validation images and 1,001 test images. Questions for the same image stay in the same split.
+
+The temporal notebook keeps pair groups, including connections through shared image/scene identifiers, within a single split. Its saved split contains 4,773 training questions, 583 validation questions and 590 test questions.
+
+The evaluation reports Exact Match and additional breakdowns such as yes/no accuracy, question-type accuracy and counting metrics. These are measurements on the project's synthetic data, rather than external benchmark scores.
+
+### Historical pilot outputs
+
+The two pilot notebooks are distinct saved versions. The full-annotation notebook records results on all 19,255 questions, while the max-five notebook records 993 selected questions. The full-annotation notebook's saved source also contains a later max-five selection block, so its historical outputs should not be treated as a guaranteed fresh-run configuration. Both files are preserved unchanged to retain the experiment history.
+
+The pilots and main experiment use different amounts and distributions of data; their scores are not a controlled comparison of dataset size alone.
+
+## Saved results
+
+| Experiment | Answer protocol | Exact Match | Yes/no accuracy | Status |
+|---|---|---:|---:|---|
+| Pilot, full annotations | Free-text generation | 60.30% | 60.05% | Saved final test output |
+| Pilot, max-five selection | Free-text generation | 56.00% | 51.85% | Saved final test output |
+| Main single-image baseline | Free-text generation | **72.26%** | **78.16%** | Saved final test output |
+| Jev, same selected test questions | Candidate selection | 71.41% | 68.65% | Saved final test output |
+| Temporal delta model | Free-text generation | — | — | Training output saved; final test output absent |
+
+The main baseline answers 3,589 of 4,967 test questions correctly; Jev answers 3,547 of the same selected test questions correctly. See [the metric summary](results/summary.csv) and [result provenance](results/README.md).
+
+### Main single-image training
+
+![Saved single-image training and validation loss curves](results/figures/single_image_learning_curve.png)
+
+The saved training history stops after 22 epochs; the best validation checkpoint is from epoch 17. The reported test score uses the saved best-checkpoint evaluation.
+
+### Jev comparison
+
+The Jev notebook evaluates `jev-1.14.0` without training it on this dataset. It uses the same selected test questions but asks the model to choose from a catalog of answers derived from the training set.
+
+This differs from the baseline's free-text generation. Jev also receives 280 × 280 images, while the baseline uses 224 × 224 images. The results are therefore a comparison between different protocols, not a fully matched model ranking.
+
+### Attention analysis
+
+![Saved comparison of attention before and after training](results/figures/attention_before_after.png)
+
+The trained-model notebook visualizes attention on selected examples. The before/after notebook reconstructs the multimodal initialization using the recorded seed and compares it with trained weights; both versions share pretrained, frozen encoders. The initial state is reconstructed, rather than loaded from an epoch-zero checkpoint.
+
+These figures are qualitative examples. Attention maps do not establish a causal explanation of an answer and do not replace evaluation over the full test set.
+
+### Temporal training
+
+![Saved temporal training and validation loss curves](results/figures/temporal_learning_curve.png)
+
+The temporal notebook records ten training epochs, early stopping and a best validation checkpoint at epoch five. Its final test and metric cells have no saved outputs in the supplied notebook. No final temporal test accuracy is claimed here.
+
+## Dataset downloads
+
+| Task | Images | Annotations |
+|---|---|---|
+| Single-image VQA | [ZIP, approximately 1.4 GB](https://drive.google.com/file/d/1Fwi7VClKAOQR-gzHsIC3S5vSBRqYpcom/view?usp=sharing) | [Questions JSON](https://drive.google.com/file/d/1ojebYvlxt_4RJ_XGQ1wK2pMhNgpCxfUa/view?usp=sharing) |
+| Temporal VQA | [ZIP, approximately 1.3 GB](https://drive.google.com/file/d/1O4Q99uoeqYLWexWM5v5_822roY-rxx_Y/view?usp=sharing) | [Temporal questions JSON](https://drive.google.com/file/d/1s7t1Zb4EKnexgx3c2vYchl0ZbVg1v3NB/view?usp=sharing) |
+
+Preserve image filenames: annotations reference them. The 200-image pilot uses its original smaller dataset; the links above refer to the full datasets, not an automatically reconstructed pilot subset. Use the original pilot data to reproduce that stage.
+
+**Dataset limitation:** these datasets were generated before the generator's corrections on 12 December 2026. Some dolls labeled `purple` were rendered with a gray fallback material. The original images and annotations have not been regenerated. See the [generator's correction note](https://github.com/palermoalfio94/SyntheticImageVQAGenerator/tree/main/Dataset#correction-after-dataset-generation). The saved experimental results are retained on their original data and are not post-fix measurements.
+
+## Viewing and running the notebooks
+
+To review the work, open the notebooks on GitHub and inspect their saved outputs; no training or API request is required.
+
+The notebooks were written for **Google Colab**, with Google Drive paths and GPU-based training. The saved training runs report a Tesla T4. An internet connection is needed to obtain the pretrained encoders.
+
+For execution:
+
+1. Open a working copy of the selected notebook in Colab.
+2. Provide its expected dataset on Drive. Review the early configuration cells for `PROJECT_DIR`, `DATA_DIR`, image/archive paths and checkpoint paths; training and attention notebooks default to `/content/drive/MyDrive/VQA`.
+3. For baseline or temporal training, select a GPU runtime and execute cells in order. The notebooks include preliminary overfitting checks and final-training setup; distinguish those stages when interpreting outputs.
+4. For attention analyses, first obtain the trained baseline checkpoint using the main training notebook. Checkpoints are not distributed here, so viewing saved figures is possible immediately but rerunning those analyses requires compatible weights.
+5. For Jev, provide `TYPESAFE_API_KEY` through Colab Secrets or its hidden-input mechanism. The API evaluation cell sends requests to the external service and requires appropriate API access. The notebook does not require the baseline checkpoint.
+
+[requirements.txt](requirements.txt) lists the third-party Python packages imported by the notebooks. It is not a pinned reconstruction of every historical Colab environment: the saved runs used different PyTorch/CUDA versions. Colab provides `google.colab`; installing the package list in an ordinary local environment does not supply the notebook's Drive integration.
+
+The notebooks are historical saved artifacts. This repository verifies file preservation and extracts existing outputs; it does not claim that training has been rerun or that a fresh environment will reproduce every saved value exactly.
+
+## AI tool usage disclosure
+
+AI tools, including ChatGPT and Codex, were used as support tools for the project and its documentation. Repository organization and result summaries preserve the original saved notebooks unchanged.

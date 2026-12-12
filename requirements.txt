@@ -1,0 +1,9 @@
+# Packages imported by the archived notebooks.
+# This is a package list, not a lockfile for the historical Colab runs.
+# google.colab is provided by Colab and is not installed from this file.
+torch
+transformers
+numpy
+Pillow
+matplotlib
+requests

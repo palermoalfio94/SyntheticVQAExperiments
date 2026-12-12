@@ -1,0 +1,54 @@
+{
+  "preservation": "Byte-for-byte copies of the original saved notebooks; no cells, outputs or metadata were changed and no notebook was executed.",
+  "notebooks": [
+    {
+      "experiment": "pilot_full_annotations",
+      "original_path": "VQABaseLine/VQA-baseline_200imgs_19kQuestions_ottimizzato.ipynb",
+      "repository_path": "notebooks/01_pilot/pilot_full_annotations.ipynb",
+      "sha256": "d75b463228aea7b1879ed3d35ae5c6a0ec62856e1631c9a46b81fe0c3664f993",
+      "bytes": 2209146
+    },
+    {
+      "experiment": "pilot_max5_questions",
+      "original_path": "VQABaseLine/1Dataset/VQA_baseline_200imgs_19kQuestions_ottimizzato.ipynb",
+      "repository_path": "notebooks/01_pilot/pilot_max5_questions.ipynb",
+      "sha256": "541acd379ecb58a5a03352efd79b401e67b250a275c4823ddf1f8bc086d70d3d",
+      "bytes": 2868540
+    },
+    {
+      "experiment": "single_image_10k",
+      "original_path": "VQA10k/VQA_10kimgs_rev (1).ipynb",
+      "repository_path": "notebooks/02_single_image_10k/baseline_10k.ipynb",
+      "sha256": "36512a8691724d5b7d0e7800379541ee429e37d327261b3176cc78f9ba671551",
+      "bytes": 1644664
+    },
+    {
+      "experiment": "jev_comparison",
+      "original_path": "VQA10k/VQA_Jev_single_image (1).ipynb",
+      "repository_path": "notebooks/03_analysis/jev_comparison.ipynb",
+      "sha256": "80be4c0de48706311711ae05779af234670b5f983997092ea4e68067e10c9466",
+      "bytes": 554653
+    },
+    {
+      "experiment": "attention_trained",
+      "original_path": "VQA10k/VQA_attention_only (1).ipynb",
+      "repository_path": "notebooks/03_analysis/attention_trained.ipynb",
+      "sha256": "490ee673e0183a8dedb7e3dd0a133c7066271460f04e6aeb9255d3ba86d711a3",
+      "bytes": 1214907
+    },
+    {
+      "experiment": "attention_before_after",
+      "original_path": "VQA10k/VQA_attention_prima_dopo (1).ipynb",
+      "repository_path": "notebooks/03_analysis/attention_before_after.ipynb",
+      "sha256": "4694e0b664b783ec39b198dc762fc1fa2fd2fe806693b27efa8256d0abc35760",
+      "bytes": 829722
+    },
+    {
+      "experiment": "temporal_pairs",
+      "original_path": "VQA5kPairs/VQA_temporal_pairs_delta (1).ipynb",
+      "repository_path": "notebooks/04_temporal_pairs/temporal_delta.ipynb",
+      "sha256": "a7f2c5e030e69d2a69d78e0d6c12c46b0b76d2bac89a6b1a384d846527482892",
+      "bytes": 693702
+    }
+  ]
+}

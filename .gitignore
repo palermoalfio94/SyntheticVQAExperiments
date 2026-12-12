@@ -1,0 +1,33 @@
+# Python and notebook runtime files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+
+# Local datasets and archives
+data/
+datasets/
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# Model weights and feature caches
+checkpoints/
+checkpoints_*/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.dat
+*.memmap
+cache/
+*_feature_cache/
+
+# Local credentials and API experiment outputs
+.env
+.env.*
+jev_single_image_results/
+*.log

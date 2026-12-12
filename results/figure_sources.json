@@ -1,0 +1,42 @@
+[
+  {
+    "file": "results/figures/single_image_learning_curve.png",
+    "notebook": "notebooks/02_single_image_10k/baseline_10k.ipynb",
+    "cell_index_zero_based": 45,
+    "png_output_index": 0,
+    "description": "Saved final training and validation loss curves for the single-image experiment.",
+    "sha256": "150cca01bd145c75498d846e058e52860cf02668febb8a0786f93c07395d5aa9"
+  },
+  {
+    "file": "results/figures/single_image_prediction.png",
+    "notebook": "notebooks/02_single_image_10k/baseline_10k.ipynb",
+    "cell_index_zero_based": 47,
+    "png_output_index": 0,
+    "description": "Saved qualitative single-image prediction example.",
+    "sha256": "c18664a2901a3920bdb78a9df1d47e025598a264c91666f849a803c6d3c7b975"
+  },
+  {
+    "file": "results/figures/attention_trained.png",
+    "notebook": "notebooks/03_analysis/attention_trained.ipynb",
+    "cell_index_zero_based": 13,
+    "png_output_index": 0,
+    "description": "Saved qualitative attention output from the trained model.",
+    "sha256": "7606c4a0a0597203b264c83fb7e957b0c12b0dfd6543925ab3cafbd85a0eb098"
+  },
+  {
+    "file": "results/figures/attention_before_after.png",
+    "notebook": "notebooks/03_analysis/attention_before_after.ipynb",
+    "cell_index_zero_based": 12,
+    "png_output_index": 0,
+    "description": "Saved before/after training attention comparison.",
+    "sha256": "3e05aef9043397245770a05eb5ac005b012855bdd37cb1b14e7c8f1294ccbb70"
+  },
+  {
+    "file": "results/figures/temporal_learning_curve.png",
+    "notebook": "notebooks/04_temporal_pairs/temporal_delta.ipynb",
+    "cell_index_zero_based": 45,
+    "png_output_index": 0,
+    "description": "Saved temporal training and validation loss curves; not a test result.",
+    "sha256": "2af5ead36b527cc15a0ef8642f3afb972797e799fba6fed8eeba3022d0d1b9d4"
+  }
+]

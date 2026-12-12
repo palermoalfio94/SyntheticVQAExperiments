@@ -1,0 +1,2 @@
+# Preserve archived notebook bytes, including original line endings.
+*.ipynb -text
