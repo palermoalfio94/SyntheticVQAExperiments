@@ -44,11 +44,18 @@
       "bytes": 829722
     },
     {
-      "experiment": "temporal_pairs",
+      "experiment": "temporal_delta",
       "original_path": "VQA5kPairs/VQA_temporal_pairs_delta (1).ipynb",
       "repository_path": "notebooks/04_temporal_pairs/temporal_delta.ipynb",
       "sha256": "a7f2c5e030e69d2a69d78e0d6c12c46b0b76d2bac89a6b1a384d846527482892",
       "bytes": 693702
+    },
+    {
+      "experiment": "temporal_baseline",
+      "original_path": "VQA5kPairs/VQA_temporal_pairs (1).ipynb",
+      "repository_path": "notebooks/04_temporal_pairs/temporal_baseline.ipynb",
+      "sha256": "b994acff9552333a2f79283f524e506e2d9d98be8d9264321dcb911d029d19ca",
+      "bytes": 1280554
     }
   ]
 }

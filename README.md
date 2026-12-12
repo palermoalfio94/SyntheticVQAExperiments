@@ -4,7 +4,7 @@ Experiments on synthetic Visual Question Answering (VQA), from a small single-im
 
 The dataset-generation pipeline lives in [SyntheticImageVQAGenerator](https://github.com/palermoalfio94/SyntheticImageVQAGenerator). This repository collects the experimental notebooks and their already-saved results.
 
-**Notebook preservation:** all seven notebooks are byte-for-byte copies of the original saved files. Only filenames and locations were changed. Code cells, text, outputs and execution metadata were not modified, and no notebook was rerun to prepare this repository. [The manifest](notebooks/manifest.json) records original paths and SHA-256 hashes. The notebooks and saved figures retain their original language; this documentation is in English.
+**Notebook preservation:** all eight notebooks are byte-for-byte copies of the original saved files. Only filenames and locations were changed. Code cells, text, outputs and execution metadata were not modified, and no notebook was rerun to prepare this repository. [The manifest](notebooks/manifest.json) records original paths and SHA-256 hashes. The notebooks and saved figures retain their original language; this documentation is in English.
 
 ## Experimental progression
 
@@ -16,7 +16,8 @@ The dataset-generation pipeline lives in [SyntheticImageVQAGenerator](https://gi
 | 3. Additional analysis | Compare an external model using a different answer protocol | [Jev comparison](notebooks/03_analysis/jev_comparison.ipynb) |
 | 3. Additional analysis | Inspect attention in the trained baseline | [Trained-model attention](notebooks/03_analysis/attention_trained.ipynb) |
 | 3. Additional analysis | Compare attention before and after training | [Before/after attention](notebooks/03_analysis/attention_before_after.ipynb) |
-| 4. Temporal extension | Extend the architecture to ordered before/after image pairs and their feature difference | [Temporal delta model](notebooks/04_temporal_pairs/temporal_delta.ipynb) |
+| 4. Temporal baseline | Evaluate ordered before/after image pairs | [Temporal baseline](notebooks/04_temporal_pairs/temporal_baseline.ipynb) |
+| 4. Temporal extension | Add an explicit signed feature-difference stream | [Temporal delta model](notebooks/04_temporal_pairs/temporal_delta.ipynb) |
 
 The analysis notebooks complement the main single-image experiment. They are not additional independently trained baseline models.
 
@@ -35,11 +36,13 @@ SyntheticVQAExperiments/
 │   │   ├── attention_trained.ipynb
 │   │   └── attention_before_after.ipynb
 │   ├── 04_temporal_pairs/
+│   │   ├── temporal_baseline.ipynb
 │   │   └── temporal_delta.ipynb
 │   └── manifest.json
 ├── results/
 │   ├── README.md
 │   ├── summary.csv
+│   ├── temporal_baseline_by_question_type.csv
 │   ├── figure_sources.json
 │   └── figures/
 ├── requirements.txt
@@ -59,7 +62,7 @@ The single-image baseline uses two pretrained, frozen encoders:
 
 A trainable cross-attention module connects question and image representations. A Transformer decoder generates the answer as a token sequence. Training updates the multimodal components and decoder while leaving the encoders frozen.
 
-The temporal model uses the same visual encoder for both images. It combines three streams: before-image features, after-image features and the signed feature difference **after − before**. Learned temporal markers distinguish these streams before cross-attention and answer generation.
+The temporal baseline uses the same visual encoder for both images and combines two streams: before-image and after-image features, identified by learned temporal markers. The separate delta extension adds a third stream containing the signed feature difference **after − before**. Both feed the combined visual tokens into cross-attention and answer generation; their results are kept separate.
 
 ## Data and evaluation protocol
 
@@ -92,7 +95,8 @@ The pilots and main experiment use different amounts and distributions of data; 
 | Pilot, max-five selection | Free-text generation | 56.00% | 51.85% | Saved final test output |
 | Main single-image baseline | Free-text generation | **72.26%** | **78.16%** | Saved final test output |
 | Jev, same selected test questions | Candidate selection | 71.41% | 68.65% | Saved final test output |
-| Temporal delta model | Free-text generation | — | — | Training output saved; final test output absent |
+| Temporal baseline, before/after | Free-text generation | **34.24%** | Not applicable | Saved final test output |
+| Temporal delta extension | Free-text generation | — | — | Training output saved; final test output absent |
 
 The main baseline answers 3,589 of 4,967 test questions correctly; Jev answers 3,547 of the same selected test questions correctly. See [the metric summary](results/summary.csv) and [result provenance](results/README.md).
 
@@ -116,11 +120,23 @@ The trained-model notebook visualizes attention on selected examples. The before
 
 These figures are qualitative examples. Attention maps do not establish a causal explanation of an answer and do not replace evaluation over the full test set.
 
-### Temporal training
+### Temporal baseline and delta extension
 
-![Saved temporal training and validation loss curves](results/figures/temporal_learning_curve.png)
+The **two-stream temporal baseline** has a saved final test result of **202/590 correct answers (34.24%)**. Its training stops after 13 epochs, with the best validation checkpoint at epoch eight. The test evaluation loads that checkpoint.
 
-The temporal notebook records ten training epochs, early stopping and a best validation checkpoint at epoch five. Its final test and metric cells have no saved outputs in the supplied notebook. No final temporal test accuracy is claimed here.
+![Saved two-stream temporal baseline training and validation curves](results/figures/temporal_baseline_learning_curve.png)
+
+| Temporal question type | Correct / total | Exact Match |
+|---|---:|---:|
+| Object added | 36 / 119 | 30.25% |
+| Object changed color | 27 / 112 | 24.11% |
+| Color transition | 56 / 119 | 47.06% |
+| Object moved | 33 / 109 | 30.28% |
+| Object removed | 50 / 131 | 38.17% |
+
+The macro average across question types is 33.97%. These measurements are transcribed from the saved test output; see the [CSV breakdown](results/temporal_baseline_by_question_type.csv).
+
+The separate **three-stream delta extension** records ten training epochs and a best validation checkpoint at epoch five. Its supplied notebook has no saved final test or metric outputs. The baseline's 34.24% is not attributed to this extension; the [delta training curve](results/figures/temporal_learning_curve.png) remains available separately.
 
 ## Dataset downloads
 

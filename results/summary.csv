@@ -3,4 +3,5 @@ pilot_full_annotations,free_text_generation,200,,19255,2247,1355,60.30,1195,1990
 pilot_max5_questions,free_text_generation,200,,993,100,56,56.00,28,54,51.85,saved_test_output,notebooks/01_pilot/pilot_max5_questions.ipynb
 single_image_10k,free_text_generation,9998,,49668,4967,3589,72.26,1775,2271,78.16,saved_test_output,notebooks/02_single_image_10k/baseline_10k.ipynb
 jev_comparison,closed_choice_all_train_answers,9998,,49668,4967,3547,71.41,1559,2271,68.65,saved_test_output,notebooks/03_analysis/jev_comparison.ipynb
-temporal_pairs,free_text_generation_signed_delta,,4766,5946,590,,,,,,training_output_only_test_output_not_saved,notebooks/04_temporal_pairs/temporal_delta.ipynb
+temporal_baseline,free_text_generation_two_streams,,4766,5946,590,202,34.24,,,,saved_test_output,notebooks/04_temporal_pairs/temporal_baseline.ipynb
+temporal_delta,free_text_generation_signed_delta,,4766,5946,590,,,,,,training_output_only_test_output_not_saved,notebooks/04_temporal_pairs/temporal_delta.ipynb

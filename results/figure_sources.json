@@ -38,5 +38,21 @@
     "png_output_index": 0,
     "description": "Saved temporal training and validation loss curves; not a test result.",
     "sha256": "2af5ead36b527cc15a0ef8642f3afb972797e799fba6fed8eeba3022d0d1b9d4"
+  },
+  {
+    "file": "results/figures/temporal_baseline_learning_curve.png",
+    "notebook": "notebooks/04_temporal_pairs/temporal_baseline.ipynb",
+    "cell_index_zero_based": 45,
+    "png_output_index": 0,
+    "description": "Saved two-stream temporal baseline training and validation curves; best epoch 8.",
+    "sha256": "13cb3ede6b0e266a73334b878f20106a8b3cc78618bf96ec5207b3879ed2ab8b"
+  },
+  {
+    "file": "results/figures/temporal_baseline_prediction.png",
+    "notebook": "notebooks/04_temporal_pairs/temporal_baseline.ipynb",
+    "cell_index_zero_based": 48,
+    "png_output_index": 0,
+    "description": "Saved qualitative before/after prediction from the evaluated two-stream temporal baseline.",
+    "sha256": "3fa3844180cda0e48e3d4e7902e2a0fb1365790634e9e1dfda5affd868b5ab26"
   }
 ]
