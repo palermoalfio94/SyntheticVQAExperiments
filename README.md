@@ -4,7 +4,7 @@ Experiments on synthetic Visual Question Answering (VQA), from a small single-im
 
 The dataset-generation pipeline lives in [SyntheticImageVQAGenerator](https://github.com/palermoalfio94/SyntheticImageVQAGenerator). This repository collects the experimental notebooks and their already-saved results.
 
-**Notebook preservation:** all eight notebooks are byte-for-byte copies of the original saved files. Only filenames and locations were changed. Code cells, text, outputs and execution metadata were not modified, and no notebook was rerun to prepare this repository. [The manifest](notebooks/manifest.json) records original paths and SHA-256 hashes. The notebooks and saved figures retain their original language; this documentation is in English.
+**Notebook preservation:** all eight notebooks are byte-for-byte copies of the original saved files. Only filenames and locations were changed. Code cells, text, outputs and execution metadata were not modified, and no notebook was rerun to prepare this repository. The notebooks and saved figures retain their original language.
 
 ## Experimental progression
 
