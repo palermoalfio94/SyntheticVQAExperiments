@@ -4,14 +4,17 @@ Experiments on synthetic Visual Question Answering (VQA), from a small single-im
 
 The dataset-generation pipeline lives in [SyntheticImageVQAGenerator](https://github.com/palermoalfio94/SyntheticImageVQAGenerator). This repository collects the experimental notebooks and their already-saved results.
 
+**Project report:** [Objectives, methodology, results and discussion](docs/REPORT.md).
+
+**Presentation:** [Exam slides (PDF)](docs/Presentazione_Track27_Alfio_Palermo_v2.pdf).
+
 **Notebook preservation:** all eight notebooks are byte-for-byte copies of the original saved files. Only filenames and locations were changed. Code cells, text, outputs and execution metadata were not modified, and no notebook was rerun to prepare this repository. The notebooks and saved figures retain their original language.
 
 ## Experimental progression
 
 | Stage | Purpose | Notebook |
 |---|---|---|
-| 1. Pilot: full annotations | Establish the initial behavior on 200 images and the original question distribution | [Pilot with full annotations](notebooks/01_pilot/pilot_full_annotations.ipynb) |
-| 1. Pilot: capped questions | Explore a maximum of five questions per image on the same small image collection | [Pilot with max-five selection](notebooks/01_pilot/pilot_max5_questions.ipynb) |
+| 1. Preliminary pilot | Check that the model learns and explore question-selection and optimization choices on 200 images | [Full annotations](notebooks/01_pilot/pilot_full_annotations.ipynb), [max-five selection](notebooks/01_pilot/pilot_max5_questions.ipynb) |
 | 2. Single-image experiment | Train and evaluate the generative baseline on approximately 10k images | [Main baseline](notebooks/02_single_image_10k/baseline_10k.ipynb) |
 | 3. Additional analysis | Compare an external model using a different answer protocol | [Jev comparison](notebooks/03_analysis/jev_comparison.ipynb) |
 | 3. Additional analysis | Inspect attention in the trained baseline | [Trained-model attention](notebooks/03_analysis/attention_trained.ipynb) |
@@ -45,6 +48,10 @@ SyntheticVQAExperiments/
 │   ├── temporal_baseline_by_question_type.csv
 │   ├── figure_sources.json
 │   └── figures/
+├── docs/
+│   ├── REPORT.md
+│   └── Presentazione_Track27_Alfio_Palermo_v2.pdf
+├── environment.yml
 ├── requirements.txt
 ├── .gitattributes
 ├── .gitignore
@@ -70,8 +77,6 @@ The figures below are taken from the saved notebook outputs.
 
 | Experiment | Images or pairs | Questions used | Test questions |
 |---|---:|---:|---:|
-| Pilot, full annotations | 200 images | 19,255 | 2,247 |
-| Pilot, max-five selection | 200 images | 993 | 100 |
 | Main single-image experiment | 9,998 images | 49,668 | 4,967 |
 | Temporal experiment | 4,766 pairs | 5,946 | 590 |
 
@@ -81,24 +86,28 @@ The temporal notebook keeps pair groups, including connections through shared im
 
 The evaluation reports Exact Match and additional breakdowns such as yes/no accuracy, question-type accuracy and counting metrics. These are measurements on the project's synthetic data, rather than external benchmark scores.
 
-### Historical pilot outputs
+## Single-image results: comparison with Jev
 
-The two pilot notebooks are distinct saved versions. The full-annotation notebook records results on all 19,255 questions, while the max-five notebook records 993 selected questions. The full-annotation notebook's saved source also contains a later max-five selection block, so its historical outputs should not be treated as a guaranteed fresh-run configuration. Both files are preserved unchanged to retain the experiment history.
+The main single-image experiment is compared with Jev below, using the category breakdown presented in the exam slides. The pilot notebooks are preliminary checks of learning behavior and optimization choices, rather than headline experimental results.
 
-The pilots and main experiment use different amounts and distributions of data; their scores are not a controlled comparison of dataset size alone.
+| Question category | Example question | My model | Jev |
+|---|---|---:|---:|
+| Absolute position | Is the cup at the back? | 56.31% | 84.62% |
+| Attribute | What color is the cup? | 87.50% | 74.11% |
+| Attribute verification | Is the cup red? | 76.85% | 22.84% |
+| Choice | Is the cup red or blue? | 92.56% | 78.87% |
+| Comparative | Are there more cups than tori? | 78.40% | 76.85% |
+| Counting | How many cups are there? | 58.11% | 71.74% |
+| Existence | Is there at least one cup? | 76.92% | 75.69% |
+| Logic | Is every cup on another object? | 94.14% | 66.36% |
+| Multi-hop | What color is the object on the book? | 68.09% | 78.42% |
+| Spatial relation | Is the cup behind the cone? | 75.93% | 73.15% |
+| Stacking | Is the cup on the book? | 88.62% | 80.92% |
+| **Overall Exact Match** | — | **72.26%** | **71.41%** |
 
-## Saved results
+The main baseline answers 3,589 of 4,967 test questions correctly; Jev answers 3,547 of the same selected test questions correctly. Jev uses candidate selection from 14 answers while the baseline generates free text; image resolutions also differ. These figures describe the two evaluation protocols and do not establish a ranking under identical conditions.
 
-| Experiment | Answer protocol | Exact Match | Yes/no accuracy | Status |
-|---|---|---:|---:|---|
-| Pilot, full annotations | Free-text generation | 60.30% | 60.05% | Saved final test output |
-| Pilot, max-five selection | Free-text generation | 56.00% | 51.85% | Saved final test output |
-| Main single-image baseline | Free-text generation | **72.26%** | **78.16%** | Saved final test output |
-| Jev, same selected test questions | Candidate selection | 71.41% | 68.65% | Saved final test output |
-| Temporal baseline, before/after | Free-text generation | **34.24%** | Not applicable | Saved final test output |
-| Temporal delta extension | Free-text generation | — | — | Training output saved; final test output absent |
-
-The main baseline answers 3,589 of 4,967 test questions correctly; Jev answers 3,547 of the same selected test questions correctly. See [the metric summary](results/summary.csv) and [result provenance](results/README.md).
+The temporal experiments are discussed in their [dedicated section](#temporal-baseline-and-delta-extension). Additional saved metrics and their provenance remain in [results/](results/README.md).
 
 ### Main single-image training
 
@@ -154,6 +163,8 @@ Preserve image filenames: annotations reference them. The 200-image pilot uses i
 To review the work, open the notebooks on GitHub and inspect their saved outputs; no training or API request is required.
 
 The notebooks were written for **Google Colab**, with Google Drive paths and GPU-based training. The saved training runs report a Tesla T4. An internet connection is needed to obtain the pretrained encoders.
+
+[environment.yml](environment.yml) defines an optional supporting Conda environment using the dependencies in requirements.txt. The notebooks remain intended for Colab; this environment does not provide their Google Drive integration.
 
 For execution:
 

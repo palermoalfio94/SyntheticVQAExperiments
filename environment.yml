@@ -1,0 +1,13 @@
+name: synthetic-vqa
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - -r requirements.txt
+
+# Supporting environment; the notebooks target Google Colab and Google Drive.
+# google.colab is supplied by Colab and is not installed here.
+# This is not a lockfile of the historical training environments.
+# GPU execution requires a PyTorch installation compatible with the host's CUDA setup.
