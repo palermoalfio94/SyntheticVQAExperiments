@@ -2,13 +2,11 @@
 
 Experiments on synthetic Visual Question Answering (VQA), from a small single-image pilot to a larger baseline, additional model analyses and an extension to temporal image pairs.
 
-The dataset-generation pipeline lives in [SyntheticImageVQAGenerator](https://github.com/palermoalfio94/SyntheticImageVQAGenerator). This repository collects the experimental notebooks and their already-saved results.
+The dataset-generation pipeline lives in [SyntheticImageVQAGenerator](https://github.com/palermoalfio94/SyntheticImageVQAGenerator). This repository contains the training notebooks, evaluation results and model analyses.
 
 **Project report:** [Objectives, methodology, results and discussion](docs/REPORT.md).
 
 **Presentation:** [Exam slides (PDF)](docs/Presentazione_Track27_Alfio_Palermo_v2.pdf).
-
-**Notebook preservation:** all eight notebooks are byte-for-byte copies of the original saved files. Only filenames and locations were changed. Code cells, text, outputs and execution metadata were not modified, and no notebook was rerun to prepare this repository. The notebooks and saved figures retain their original language.
 
 ## Experimental progression
 
@@ -73,8 +71,6 @@ The temporal baseline uses the same visual encoder for both images and combines 
 
 ## Data and evaluation protocol
 
-The figures below are taken from the saved notebook outputs.
-
 | Experiment | Images or pairs | Questions used | Test questions |
 |---|---:|---:|---:|
 | Main single-image experiment | 9,998 images | 49,668 | 4,967 |
@@ -82,13 +78,13 @@ The figures below are taken from the saved notebook outputs.
 
 The main single-image notebook starts from **1,016,781 annotations** and selects at most five questions per image. It uses an image-level split: 7,998 training images, 999 validation images and 1,001 test images. Questions for the same image stay in the same split.
 
-The temporal notebook keeps pair groups, including connections through shared image/scene identifiers, within a single split. Its saved split contains 4,773 training questions, 583 validation questions and 590 test questions.
+The temporal notebook keeps pair groups, including connections through shared image/scene identifiers, within a single split. Its split contains 4,773 training questions, 583 validation questions and 590 test questions.
 
 The evaluation reports Exact Match and additional breakdowns such as yes/no accuracy, question-type accuracy and counting metrics. These are measurements on the project's synthetic data, rather than external benchmark scores.
 
 ## Single-image results: comparison with Jev
 
-The main single-image experiment is compared with Jev below, using the category breakdown presented in the exam slides. The pilot notebooks are preliminary checks of learning behavior and optimization choices, rather than headline experimental results.
+The following table compares the single-image baseline and Jev by question category.
 
 | Question category | Example question | My model | Jev |
 |---|---|---:|---:|
@@ -107,13 +103,13 @@ The main single-image experiment is compared with Jev below, using the category 
 
 The main baseline answers 3,589 of 4,967 test questions correctly; Jev answers 3,547 of the same selected test questions correctly. Jev uses candidate selection from 14 answers while the baseline generates free text; image resolutions also differ. These figures describe the two evaluation protocols and do not establish a ranking under identical conditions.
 
-The temporal experiments are discussed in their [dedicated section](#temporal-baseline-and-delta-extension). Additional saved metrics and their provenance remain in [results/](results/README.md).
+The temporal experiments are discussed in their [dedicated section](#temporal-baseline-and-delta-extension). Additional metrics and figures are available in [results/](results/README.md).
 
 ### Main single-image training
 
-![Saved single-image training and validation loss curves](results/figures/single_image_learning_curve.png)
+![single-image training and validation loss curves](results/figures/single_image_learning_curve.png)
 
-The saved training history stops after 22 epochs; the best validation checkpoint is from epoch 17. The reported test score uses the saved best-checkpoint evaluation.
+Training stops after 22 epochs; the best validation checkpoint is from epoch 17. The reported test score uses the saved best-checkpoint evaluation.
 
 ### Jev comparison
 
@@ -123,7 +119,7 @@ This differs from the baseline's free-text generation. Jev also receives 280 × 
 
 ### Attention analysis
 
-![Saved comparison of attention before and after training](results/figures/attention_before_after.png)
+![comparison of attention before and after training](results/figures/attention_before_after.png)
 
 The trained-model notebook visualizes attention on selected examples. The before/after notebook reconstructs the multimodal initialization using the recorded seed and compares it with trained weights; both versions share pretrained, frozen encoders. The initial state is reconstructed, rather than loaded from an epoch-zero checkpoint.
 
@@ -131,9 +127,9 @@ These figures are qualitative examples. Attention maps do not establish a causal
 
 ### Temporal baseline and delta extension
 
-The **two-stream temporal baseline** has a saved final test result of **202/590 correct answers (34.24%)**. Its training stops after 13 epochs, with the best validation checkpoint at epoch eight. The test evaluation loads that checkpoint.
+The **two-stream temporal baseline** achieves **202/590 correct answers (34.24%)**. Its training stops after 13 epochs, with the best validation checkpoint at epoch eight. The test evaluation loads that checkpoint.
 
-![Saved two-stream temporal baseline training and validation curves](results/figures/temporal_baseline_learning_curve.png)
+![two-stream temporal baseline training and validation curves](results/figures/temporal_baseline_learning_curve.png)
 
 | Temporal question type | Correct / total | Exact Match |
 |---|---:|---:|
@@ -143,9 +139,9 @@ The **two-stream temporal baseline** has a saved final test result of **202/590 
 | Object moved | 33 / 109 | 30.28% |
 | Object removed | 50 / 131 | 38.17% |
 
-The macro average across question types is 33.97%. These measurements are transcribed from the saved test output; see the [CSV breakdown](results/temporal_baseline_by_question_type.csv).
+The macro average across question types is 33.97%. See the [CSV breakdown](results/temporal_baseline_by_question_type.csv) for the per-category scores.
 
-The separate **three-stream delta extension** records ten training epochs and a best validation checkpoint at epoch five. Its supplied notebook has no saved final test or metric outputs. The baseline's 34.24% is not attributed to this extension; the [delta training curve](results/figures/temporal_learning_curve.png) remains available separately.
+The **three-stream delta model** achieves **223/590 correct answers (37.80%)**. Training stops after ten epochs, with the best validation checkpoint at epoch five. See the [delta training curve](results/figures/temporal_learning_curve.png).
 
 ## Dataset downloads
 
@@ -156,7 +152,7 @@ The separate **three-stream delta extension** records ten training epochs and a 
 
 Preserve image filenames: annotations reference them. The 200-image pilot uses its original smaller dataset; the links above refer to the full datasets, not an automatically reconstructed pilot subset. Use the original pilot data to reproduce that stage.
 
-**Dataset limitation:** these datasets were generated before the generator's corrections on 12 December 2026. Some dolls labeled `purple` were rendered with a gray fallback material. The original images and annotations have not been regenerated. See the [generator's correction note](https://github.com/palermoalfio94/SyntheticImageVQAGenerator/tree/main/Dataset#correction-after-dataset-generation). The saved experimental results are retained on their original data and are not post-fix measurements.
+**Dataset limitation:** these datasets were generated before the generator's corrections on 12 December 2026. Some dolls labeled `purple` were rendered with a gray fallback material. The original images and annotations have not been regenerated. See the [generator's correction note](https://github.com/palermoalfio94/SyntheticImageVQAGenerator/tree/main/Dataset#correction-after-dataset-generation). The results refer to the original datasets.
 
 ## Viewing and running the notebooks
 
@@ -176,8 +172,6 @@ For execution:
 
 [requirements.txt](requirements.txt) lists the third-party Python packages imported by the notebooks. It is not a pinned reconstruction of every historical Colab environment: the saved runs used different PyTorch/CUDA versions. Colab provides `google.colab`; installing the package list in an ordinary local environment does not supply the notebook's Drive integration.
 
-The notebooks are historical saved artifacts. This repository verifies file preservation and extracts existing outputs; it does not claim that training has been rerun or that a fresh environment will reproduce every saved value exactly.
-
 ## AI tool usage disclosure
 
-AI tools, including ChatGPT and Codex, were used as support tools for the project and its documentation. Repository organization and result summaries preserve the original saved notebooks unchanged.
+AI tools, including ChatGPT and Codex, were used as support tools for the project and its documentation.

@@ -13,7 +13,7 @@ The datasets used in the experiments are hosted on Google Drive. Download the im
 2. Extract images without changing their filenames. Single-image annotations refer to `image`; temporal annotations refer to the ordered `image_1` and `image_2`.
 3. Place the files on Google Drive at the locations expected by the selected Colab notebook. See the [execution instructions](../README.md#viewing-and-running-the-notebooks) for paths and requirements.
 
-This directory contains the download guide only. Downloaded datasets remain local and are excluded from Git. The notebooks' existing paths have not been changed to point to this directory.
+Downloaded datasets remain local and are excluded from Git. For Colab execution, use the Google Drive paths configured in the notebooks.
 
 The links above provide the full datasets. The preliminary 200-image pilot uses its original smaller dataset.
 
@@ -28,5 +28,3 @@ See the [post-generation correction note](https://github.com/palermoalfio94/Synt
 - [Dataset-generation pipeline](https://github.com/palermoalfio94/SyntheticImageVQAGenerator)
 - [Rendered scenes and sample annotations](https://github.com/palermoalfio94/SyntheticImageVQAGenerator/tree/main/examples)
 - [Question annotation formats](https://github.com/palermoalfio94/SyntheticImageVQAGenerator/tree/main/VQAGenerator#output-examples)
-
-The same download links remain available in the generator repository.

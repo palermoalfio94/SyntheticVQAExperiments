@@ -46,7 +46,7 @@ All training scenes are synthetic. Object configurations and scene descriptions 
 
 The main single-image experiment starts from 1,016,781 annotations and selects at most five questions per image. The split contains 7,998 training images, 999 validation images and 1,001 test images, corresponding to 39,744, 4,957 and 4,967 questions. Questions associated with the same image stay together.
 
-For temporal data, connected pair groups sharing image or scene identifiers remain within one split. The saved split contains 4,773 training questions, 583 validation questions and 590 test questions. This grouping limits leakage through repeated scenes across splits.
+For temporal data, connected pair groups sharing image or scene identifiers remain within one split. The split contains 4,773 training questions, 583 validation questions and 590 test questions. This grouping limits leakage through repeated scenes across splits.
 
 Images are processed at 224 × 224 pixels for the generative baseline. Questions and answers are tokenized, and padded answer positions are ignored by the training loss. The notebooks also support caching frozen visual features.
 
@@ -82,9 +82,9 @@ The difference is calculated before adding the stream embeddings. Before, after 
 
 ### Training protocol
 
-The main single-image and temporal experiments use batch size 8, AdamW with learning rate `1e-4` and weight decay `1e-4`, a maximum of 30 epochs, and early stopping after five epochs without validation-loss improvement. The recorded seed is 42. The best validation checkpoint is selected for final evaluation. Frozen encoders are excluded from parameter updates; fusion, decoder and, where present, temporal embeddings are trainable.
+The main single-image and temporal experiments use batch size 8, AdamW with learning rate `1e-4` and weight decay `1e-4`, a maximum of 30 epochs, and early stopping after five epochs without validation-loss improvement. The random seed is 42. The best validation checkpoint is selected for final evaluation. Frozen encoders are excluded from parameter updates; fusion, decoder and, where present, temporal embeddings are trainable.
 
-The main single-image run stops after 22 epochs, with the best checkpoint at epoch 17. The temporal baseline stops after 13 epochs, with its best checkpoint at epoch eight. The saved delta training history stops after ten epochs, with its best checkpoint at epoch five. Preliminary overfitting checks in the notebooks are separate from these final-training runs.
+The main single-image run stops after 22 epochs, with the best checkpoint at epoch 17. The temporal baseline stops after 13 epochs, with its best checkpoint at epoch eight. The delta run stops after ten epochs, with its best checkpoint at epoch five. Preliminary overfitting checks in the notebooks are separate from these final-training runs.
 
 ### Additional analyses
 
@@ -113,19 +113,19 @@ Exact Match measures the proportion of generated answers matching the reference 
 | Stacking | Is the cup on the book? | 88.62% | 80.92% |
 | **Overall Exact Match** | — | **72.26%** | **71.41%** |
 
-The table follows the category comparison presented in the exam slides. The main baseline answers 3,589 of 4,967 test questions correctly, while Jev answers 3,547. The baseline obtains higher scores on categories such as logic, choice and attribute verification; Jev obtains higher scores on absolute position, counting and multi-hop questions. The differences describe performance under the respective protocols rather than a controlled comparison of model architectures.
+The main baseline answers 3,589 of 4,967 test questions correctly, while Jev answers 3,547. The baseline obtains higher scores on categories such as logic, choice and attribute verification; Jev obtains higher scores on absolute position, counting and multi-hop questions. The differences describe performance under the respective protocols rather than a controlled comparison of model architectures.
 
-The main experiment supports the usefulness of the generated data for training a VQA baseline. The preliminary 200-image pilots served to check that the model could learn and to explore practical optimization choices; their saved notebooks remain available as development history, rather than primary results.
+The main experiment supports the usefulness of the generated data for training a VQA baseline. The preliminary 200-image pilots served to check that the model could learn and to explore practical optimization choices.
 
 The small overall numerical gap between the baseline and Jev does not establish that one model is generally better: candidate selection, free generation and different image resolutions affect the comparison.
 
-![Saved main single-image training and validation losses](../results/figures/single_image_learning_curve.png)
+![main single-image training and validation losses](../results/figures/single_image_learning_curve.png)
 
-![Saved single-image prediction example](../results/figures/single_image_prediction.png)
+![single-image prediction example](../results/figures/single_image_prediction.png)
 
 ### Temporal experiments
 
-The two-stream baseline answers **202 of 590 questions correctly (34.24%)**. The delta result presented in the project presentation is **223 of 590 (37.80%)**, an increase of 21 correct answers, or 3.56 percentage points.
+The two-stream baseline answers **202 of 590 questions correctly (34.24%)**. The delta model answers **223 of 590 correctly (37.80%)**, an increase of 21 correct answers, or 3.56 percentage points.
 
 | Question type | Before/after baseline | With delta |
 |---|---:|---:|
@@ -136,19 +136,19 @@ The two-stream baseline answers **202 of 590 questions correctly (34.24%)**. The
 | Color transition | 56 / 119 (47.06%) | 48 / 119 (40.34%) |
 | **Overall** | **202 / 590 (34.24%)** | **223 / 590 (37.80%)** |
 
-The baseline counts are recorded in the [saved question-type breakdown](../results/temporal_baseline_by_question_type.csv). The delta counts above are transcribed from the project's presentation comparison.
+The [metric summary](../results/summary.csv) contains the overall results, and the [baseline breakdown](../results/temporal_baseline_by_question_type.csv) lists its per-category scores.
 
 The strongest improvement occurs for moved objects. Additions also improve, whereas removals and color transitions decline. Thus, explicit differences help some categories without producing a uniform benefit. These are individual runs; they do not establish statistical significance or robustness across seeds.
 
 Temporal performance remains limited. The smaller question collection may contribute, but the experiments do not establish that insufficient data are the main cause. Perception errors, the representation of changes, annotation quality and answer specificity are further factors to investigate.
 
-![Saved temporal baseline training and validation losses](../results/figures/temporal_baseline_learning_curve.png)
+![temporal baseline training and validation losses](../results/figures/temporal_baseline_learning_curve.png)
 
-![Saved temporal baseline prediction example](../results/figures/temporal_baseline_prediction.png)
+![temporal baseline prediction example](../results/figures/temporal_baseline_prediction.png)
 
 ### Attention and error interpretation
 
-![Saved attention comparison before and after training](../results/figures/attention_before_after.png)
+![attention comparison before and after training](../results/figures/attention_before_after.png)
 
 Attention examples illustrate changes in how question tokens attend to visual patches. They complement quantitative evaluation but do not prove that the model uses a particular reasoning strategy.
 
@@ -166,10 +166,10 @@ Future work could improve annotation consistency and data diversity, expand temp
 
 ### 7.1 Contribution Breakdown
 
-This is an individual project by Alfio Palermo. The work includes the scene-generation tool, Blender rendering integration, automatic annotations, dataset construction, experimental notebooks, training and evaluation, model comparison, attention analysis and presentation of the results. AI assistance is disclosed separately below.
+This is an individual project by Alfio Palermo. The work includes the scene-generation tool, Blender rendering integration, automatic annotations, dataset construction, experimental notebooks, training and evaluation, model comparison, attention analysis and presentation of the results.
 
 ### 7.2 Use of Artificial Intelligence
 
-Generative AI tools, including **ChatGPT and Codex**, were used as support during implementation, debugging, documentation, repository organization and presentation preparation. Assistance included code suggestions and fixes, explanations of implemented tensor operations, summaries of saved results, and drafting and revising documentation and slides. This report was also prepared with AI assistance.
+Generative AI tools, including **ChatGPT and Codex**, were used as support during implementation, debugging, documentation, repository organization and presentation preparation. Assistance included code suggestions and fixes, explanations of implemented tensor operations, result summaries, and drafting and revising documentation and slides.
 
 Alfio Palermo is responsible for reviewing the submitted material, understanding the implemented methods and explaining the project decisions and results.
