@@ -172,12 +172,4 @@ This is an individual project by Alfio Palermo. The work includes the scene-gene
 
 Generative AI tools, including **ChatGPT and Codex**, were used as support during implementation, debugging, documentation, repository organization and presentation preparation. Assistance included code suggestions and fixes, explanations of implemented tensor operations, summaries of saved results, and drafting and revising documentation and slides. This report was also prepared with AI assistance.
 
-Alfio Palermo is responsible for reviewing the submitted material, understanding the implemented methods and explaining the project decisions and results. The disclosure records assistance received; it does not imply that AI-generated code or interpretations are automatically correct.
-
-### 7.3 Execution and Artifact Preservation
-
-The submitted implementation remains in the executed notebooks under [`notebooks/`](../notebooks/). Their code, outputs and execution metadata have not been edited or rerun for repository preparation. The [technical README](../README.md#viewing-and-running-the-notebooks) describes their Colab execution requirements, dataset paths, checkpoint dependencies and API access for Jev.
-
-Checkpoints are not distributed. Training can produce the weights required by the attention analyses. The package list records imported dependencies rather than a fully pinned reconstruction of each historical Colab environment. Consequently, rerunning in a different environment need not reproduce every saved value exactly.
-
-The [results directory](../results/README.md) provides the provenance of the metrics and figures already collected in the repository. No new training or evaluation was performed to write this report.
+Alfio Palermo is responsible for reviewing the submitted material, understanding the implemented methods and explaining the project decisions and results.

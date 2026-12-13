@@ -7,7 +7,8 @@ __pycache__/
 venv/
 
 # Local datasets and archives
-data/
+data/*
+!data/README.md
 datasets/
 *.zip
 *.7z
