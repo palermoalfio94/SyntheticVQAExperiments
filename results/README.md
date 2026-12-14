@@ -4,7 +4,7 @@ This directory contains evaluation metrics, learning curves and qualitative exam
 
 ## Metric summary
 
-[summary.csv](summary.csv) lists the results of the pilots, single-image baseline, Jev and temporal models. The temporal baseline achieves 202/590 (34.24%), while the delta model achieves 223/590 (37.80%). The [baseline question-type breakdown](temporal_baseline_by_question_type.csv) contains its per-category scores.
+[summary.csv](summary.csv) lists the results of the pilots, single-image baseline, Jev and temporal models. The temporal baseline achieves 202/590 (34.24%), while the delta model achieves 223/590 (37.80%). Per-category scores are available for the [baseline](temporal_baseline_by_question_type.csv) and [delta model](temporal_delta_by_question_type.csv).
 
 The main baseline has 3,589 correct answers out of 4,967 (72.26%); Jev has 3,547 out of 4,967 (71.41%). Jev uses candidate selection while the baseline generates free text, and image resolutions differ. The rows should not be interpreted as a comparison under identical protocols.
 
