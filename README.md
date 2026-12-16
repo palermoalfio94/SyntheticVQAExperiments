@@ -6,7 +6,7 @@ The dataset-generation pipeline lives in [SyntheticImageVQAGenerator](https://gi
 
 **Project report:** [Objectives, methodology, results and discussion](docs/REPORT.md).
 
-**Presentations:** [Short version (PDF)](docs/Presentazione_Track27_Alfio_Palermo_v3_breve.pdf) | [Full version (PDF)](docs/Presentazione_Track27_Alfio_Palermo_v2.pdf).
+**Presentations:** [Short version (PDF)](docs/slides_versione_breve.pdf) | [Full version (PDF)](docs/Presentazione_Track27_Alfio_Palermo_v2.pdf).
 
 ## Experimental progression
 
@@ -49,7 +49,7 @@ SyntheticVQAExperiments/
 ├── docs/
 │   ├── REPORT.md
 │   ├── Presentazione_Track27_Alfio_Palermo_v2.pdf
-│   └── Presentazione_Track27_Alfio_Palermo_v3_breve.pdf
+│   └── slides_versione_breve.pdf
 ├── environment.yml
 ├── requirements.txt
 ├── .gitattributes
